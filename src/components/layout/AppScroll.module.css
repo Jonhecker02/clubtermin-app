@@ -10,6 +10,8 @@
 
 .inner {
   min-height: 100%;
+  /* Room for the floating glass tab bar, so content can scroll beneath it. */
+  padding-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 
 .indicator {
@@ -41,6 +43,9 @@
 }
 
 @media (min-width: 768px) {
+  .inner {
+    padding-bottom: 0;
+  }
   .scroll {
     order: 2;
   }

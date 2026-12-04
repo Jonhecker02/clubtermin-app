@@ -1,21 +1,69 @@
+/* Liquid-Glass tab bar: a floating, translucent capsule. The page scrolls
+   underneath it (AppScroll reserves the room), so what you see through the
+   glass changes with the content and the light of the screen. */
 .nav {
-  background: var(--tp-navy);
+  position: absolute;
+  z-index: 20;
+  left: 14px;
+  right: 14px;
+  bottom: calc(10px + env(safe-area-inset-bottom));
   display: flex;
-  padding: 10px 20px calc(18px + env(safe-area-inset-bottom));
-  gap: 4px;
-  flex-shrink: 0;
+  padding: 6px;
+  border-radius: 999px;
+  isolation: isolate;
+  background: linear-gradient(180deg, rgba(30, 48, 86, 0.7), rgba(14, 26, 52, 0.86));
+  -webkit-backdrop-filter: blur(22px) saturate(190%) brightness(1.05);
+  backdrop-filter: blur(22px) saturate(190%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 30px rgba(12, 23, 48, 0.32),
+    0 2px 6px rgba(12, 23, 48, 0.18);
+}
+
+/* Glass bead that glides to the active tab instead of jumping. */
+.pill {
+  position: absolute;
+  z-index: -1;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / 3);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 0 0 1px rgba(241, 140, 190, 0.35),
+    0 4px 14px rgba(241, 140, 190, 0.22);
+  transform: translateX(calc(var(--i) * 100%));
+  opacity: var(--pill);
+  transition:
+    transform 520ms var(--ease-spring),
+    opacity 200ms var(--ease-out);
 }
 
 /* Desktop web only (native app is always phone-width) — becomes a left
-   sidebar instead of a bottom bar. */
+   sidebar instead of a floating bar. */
 @media (min-width: 768px) {
   .nav {
+    position: static;
     order: 1;
     flex-direction: column;
     justify-content: flex-start;
     width: 96px;
+    flex-shrink: 0;
     padding: calc(24px + env(safe-area-inset-top)) 12px 24px calc(12px + env(safe-area-inset-left));
     gap: 8px;
+    border-radius: 0;
+    border: none;
+    background: var(--tp-navy);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .pill {
+    display: none;
   }
 }
 
@@ -25,21 +73,23 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3px;
-  padding: 4px;
+  gap: 2px;
+  padding: 7px 4px 6px;
   cursor: pointer;
   background: none;
   border: none;
-  color: var(--tp-grey-300);
-  transition: color 200ms var(--ease-out);
+  color: rgba(255, 255, 255, 0.62);
+  transition: color 240ms var(--ease-out), transform 360ms var(--ease-spring);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .item svg {
-  transition: transform 380ms var(--ease-spring);
+  transition: transform 420ms var(--ease-spring);
 }
 
-.item:active svg {
-  transform: scale(0.88);
+.item:active {
+  transform: scale(0.92);
+  transition-duration: 90ms;
 }
 
 .itemActive {
@@ -47,10 +97,10 @@
 }
 
 .itemActive svg {
-  transform: translateY(-1px) scale(1.1);
+  transform: translateY(-1px) scale(1.08);
 }
 
 .label {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: var(--fw-bold);
 }

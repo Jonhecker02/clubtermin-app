@@ -25,8 +25,14 @@ export function BottomNav() {
   const newsActive = pathname.startsWith("/ankuendigungen");
   const profilActive = pathname.startsWith("/profil");
 
+  const activeIndex = termineActive ? 0 : newsActive ? 1 : profilActive ? 2 : -1;
+
   return (
-    <div className={styles.nav}>
+    <div
+      className={styles.nav}
+      style={{ "--i": Math.max(activeIndex, 0), "--pill": activeIndex < 0 ? 0 : 1 } as React.CSSProperties}
+    >
+      <span className={styles.pill} aria-hidden />
       <button
         type="button"
         className={[styles.item, termineActive ? styles.itemActive : ""].join(" ")}
