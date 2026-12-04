@@ -50,6 +50,7 @@ export function AdminTabs({ current }: AdminTabsProps) {
 
   return (
     <Tabs
+      glideKey="admin"
       items={items}
       value={pending ?? current}
       onChange={(id) => {

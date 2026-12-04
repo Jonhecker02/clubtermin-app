@@ -19,15 +19,22 @@ interface TabsProps {
   // instead (and keeps the active tab in view).
   scrollable?: boolean;
   className?: string;
+  // Same key on every page that shows this bar → the pill glides across navigations.
+  glideKey?: string;
   style?: React.CSSProperties;
 }
 
-export function Tabs({ items, value, onChange, size = "md", onDark = false, scrollable = false, className, style }: TabsProps) {
+// Last pill position per tab bar. Admin pages each mount their own bar, so
+// remembering where the pill was lets the new bar glide from the old spot.
+const lastPill = new Map<string, { x: number; w: number }>();
+
+export function Tabs({ glideKey, items, value, onChange, size = "md", onDark = false, scrollable = false, className, style }: TabsProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   // Position of the sliding pill behind the active tab. Not animated on the
   // very first measurement so it doesn't fly in from the corner.
-  const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
-  const [ready, setReady] = useState(false);
+  const [pill, setPill] = useState<{ x: number; w: number } | null>(() => (glideKey ? lastPill.get(glideKey) ?? null : null));
+  const [ready, setReady] = useState(() => !!(glideKey && lastPill.has(glideKey)));
+  const first = useRef(true);
 
   useLayoutEffect(() => {
     const track = trackRef.current;
@@ -35,12 +42,25 @@ export function Tabs({ items, value, onChange, size = "md", onDark = false, scro
     const measure = () => {
       const active = track.querySelector<HTMLElement>('[aria-selected="true"]');
       if (!active) return setPill(null);
-      setPill((p) => (p && p.x === active.offsetLeft && p.w === active.offsetWidth ? p : { x: active.offsetLeft, w: active.offsetWidth }));
+      const next = { x: active.offsetLeft, w: active.offsetWidth };
+      if (glideKey) lastPill.set(glideKey, next);
+      setPill((p) => (p && p.x === next.x && p.w === next.w ? p : next));
     };
-    measure();
-    const ro = new ResizeObserver(measure);
+    let raf = 0;
+    if (first.current && pill) {
+      // Show the remembered spot for one frame, then glide to the new one.
+      raf = requestAnimationFrame(() => requestAnimationFrame(measure));
+    } else {
+      measure();
+    }
+    first.current = false;
+    const ro = new ResizeObserver(() => !raf && measure());
     ro.observe(track);
-    return () => ro.disconnect();
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+    };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value, items.length, size]);
 
   useEffect(() => {
