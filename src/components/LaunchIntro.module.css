@@ -42,7 +42,7 @@
   will-change: transform;
 }
 
-/* Same size as the native launch image's logo: its 512-unit icon is 7.61 % of the screen height. */
+/* The only logo on the launch screen (the native launch image is plain navy), so it cannot jump. */
 .stage {
   position: absolute;
   left: 50%;
@@ -50,6 +50,18 @@
   width: 13lvh;
   height: 13lvh;
   margin: -6.5lvh 0 0 -6.5lvh;
+  animation: logoIn 380ms var(--ease-out) both;
+}
+
+@keyframes logoIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .piece {
