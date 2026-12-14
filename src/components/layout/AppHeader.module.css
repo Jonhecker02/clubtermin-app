@@ -98,3 +98,23 @@
 .withBack .title {
   font-size: 16px;
 }
+
+/* Admin mode, no header controls of its own: one slim bar (title left, switch
+   right) instead of an empty bar plus a large title. */
+.adminInBar {
+  display: none;
+}
+:global([data-admin="true"]) .noRight .adminInBar {
+  display: flex;
+}
+:global([data-admin="true"]) .noRightWrap {
+  display: none;
+}
+:global([data-admin="true"]) .noRight .compactTitle {
+  opacity: 1;
+  transform: none;
+}
+:global([data-admin="true"]) .noRight.headerLarge {
+  padding-bottom: 12px;
+  box-shadow: inset 0 -3px 0 var(--tp-pink);
+}

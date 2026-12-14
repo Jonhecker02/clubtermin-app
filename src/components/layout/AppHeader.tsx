@@ -28,11 +28,17 @@ export function AppHeader({ title, right, back, hideAdminSwitch }: AppHeaderProp
 
   return (
     <>
-      <div className={`${styles.header} ${styles.headerLarge}`}>
+      <div className={`${styles.header} ${styles.headerLarge} ${right ? "" : styles.noRight}`}>
         <div className={`${styles.title} ${styles.compactTitle}`}>{title}</div>
         {right}
+        {/* Admin mode without own header controls: title + switch share one slim bar. */}
+        {!right && !hideAdminSwitch && (
+          <span className={styles.adminInBar}>
+            <AdminModeSwitch />
+          </span>
+        )}
       </div>
-      <div className={styles.largeTitleWrap}>
+      <div className={`${styles.largeTitleWrap} ${right ? "" : styles.noRightWrap}`}>
         <h1 className={styles.largeTitle}>{title}</h1>
         {!hideAdminSwitch && <AdminModeSwitch />}
       </div>
