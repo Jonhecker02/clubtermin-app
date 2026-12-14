@@ -40,8 +40,7 @@
 /* One glossy pink bead that glides between tabs (position set in Tabs.tsx). */
 .pill {
   position: absolute;
-  top: 4px;
-  bottom: 4px;
+  top: 0;
   left: 0;
   border-radius: var(--radius-pill);
   background: linear-gradient(180deg, var(--tp-pink-soft) -40%, var(--tp-pink) 70%);
@@ -106,4 +105,16 @@
   flex: 1 0 auto;
   overflow: visible;
   text-overflow: clip;
+}
+
+/* All tabs visible: rows wrap, each tab grows to fill its row. */
+.trackWrap {
+  flex-wrap: wrap;
+  height: auto !important;
+  border-radius: 22px;
+  gap: 2px;
+}
+
+.trackWrap .item {
+  flex: 1 0 auto;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "@/lib/useGuardedRouter";
 import { Tabs } from "@/components/ui/Tabs";
 import { useProfile } from "@/lib/queries/useProfile";
@@ -12,8 +12,6 @@ interface AdminTabsProps {
 
 export function AdminTabs({ current }: AdminTabsProps) {
   const router = useRouter();
-  // Highlight the tapped tab right away; the new page follows a moment later.
-  const [pending, setPending] = useState<string | null>(null);
   const { data: profile } = useProfile();
   const { data: profiles = [] } = useProfiles();
   const pendingCount = profiles.filter((p) => p.status === "pending").length;
@@ -34,14 +32,6 @@ export function AdminTabs({ current }: AdminTabsProps) {
     { id: "statistik", label: "Teilnahme" },
   ];
 
-  // If the navigation didn't happen (e.g. "discard changes?" was declined),
-  // fall back to the real tab.
-  useEffect(() => {
-    if (!pending) return;
-    const t = setTimeout(() => setPending(null), 1500);
-    return () => clearTimeout(t);
-  }, [pending]);
-
   // Warm every tab's route so the switch doesn't wait on the network.
   const ids = items.map((i) => i.id).join(",");
   useEffect(() => {
@@ -52,14 +42,13 @@ export function AdminTabs({ current }: AdminTabsProps) {
     <Tabs
       glideKey="admin"
       items={items}
-      value={pending ?? current}
+      value={current}
       onChange={(id) => {
         if (id === current) return;
-        setPending(id);
         router.push(`/admin/${id}`);
       }}
-      size={items.length > 3 ? "sm" : "md"}
-      scrollable
+      size="md"
+      wrap
       style={{ marginBottom: 14 }}
     />
   );

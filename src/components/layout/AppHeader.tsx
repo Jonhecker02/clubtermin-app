@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AdminModeSwitch } from "./AdminModeSwitch";
 import styles from "./AppHeader.module.css";
 
 interface AppHeaderProps {
@@ -31,6 +32,7 @@ export function AppHeader({ title, right, back }: AppHeaderProps) {
       </div>
       <div className={styles.largeTitleWrap}>
         <h1 className={styles.largeTitle}>{title}</h1>
+        <AdminModeSwitch />
       </div>
     </>
   );

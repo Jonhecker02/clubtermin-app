@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { AdminModeSync } from "@/components/layout/AdminModeSync";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { AppScroll } from "@/components/layout/AppScroll";
 import { OfflineBanner } from "@/components/layout/OfflineBanner";
@@ -11,6 +12,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <div className={`app-shell ${styles.wide}`}>
       <RealtimeProvider />
+      <AdminModeSync />
       <div className={styles.shell}>
         <AppScroll>
           <RestoreGate fallback={<SkeletonPage />}>{children}</RestoreGate>

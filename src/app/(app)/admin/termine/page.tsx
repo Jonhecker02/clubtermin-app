@@ -12,7 +12,6 @@ import { EventRow } from "@/components/ui/EventRow";
 import { SkeletonEventList } from "@/components/ui/Skeleton";
 import { LiveBanner } from "@/components/admin/LiveBanner";
 import { SwipeRow } from "@/components/ui/SwipeRow";
-import { Switch } from "@/components/ui/Switch";
 import { Tabs } from "@/components/ui/Tabs";
 import { AdminTabs } from "@/components/admin/AdminTabs";
 import { useTermine } from "@/lib/queries/useTermine";
@@ -119,7 +118,6 @@ export default function AdminTerminePage() {
     <>
       <AppHeader
         title="Admin"
-        right={<Switch checked onChange={() => router.push("/termine")} label="Admin" onDark />}
       />
       <PageBody>
         <AdminTabs current="termine" />

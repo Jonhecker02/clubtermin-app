@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Input, Select, Textarea } from "@/components/ui/Input";
+import { TimeField } from "@/components/ui/TimeField";
 import { Tabs } from "@/components/ui/Tabs";
 import { FormSection } from "./FormSection";
 import { useUnsavedChanges } from "@/lib/useUnsavedChanges";
@@ -283,7 +284,6 @@ export function TerminForm({ initial, submitLabel, onSubmit }: TerminFormProps) 
 
   const moreSummary = [
     location.trim() || null,
-    price.trim() ? `${price.trim()} €` : null,
     description.trim() ? "Beschreibung" : null,
     notifyCreate ? "Push beim Erstellen" : null,
   ]
@@ -298,9 +298,17 @@ export function TerminForm({ initial, submitLabel, onSubmit }: TerminFormProps) 
         <Input label="Titel" placeholder="z. B. Trainingsgruppe A" value={title} onChange={(e) => setTitle(e.target.value)} />
         <Input label="Datum" type="date" value={date} onChange={(e) => setDate(e.target.value)} />
         <div className={styles.timeRow}>
-          <Input label="Startzeit" type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
-          <Input label="Endzeit" type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
+          <TimeField label="Startzeit" value={startTime} onChange={setStartTime} />
+          <TimeField label="Endzeit" value={endTime} onChange={setEndTime} />
         </div>
+        <Input
+          label="Preis (€)"
+          type="number"
+          inputMode="decimal"
+          placeholder="z. B. 5 — leer lassen, wenn kostenlos"
+          value={price}
+          onChange={(e) => setPrice(e.target.value)}
+        />
       </FormSection>
 
       {isTurnier && (
@@ -481,13 +489,6 @@ export function TerminForm({ initial, submitLabel, onSubmit }: TerminFormProps) 
           placeholder="z. B. The Padellers Essen"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
-        />
-        <Input
-          label="Preis (€, optional)"
-          type="number"
-          placeholder="z. B. 5"
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
         />
         <Textarea
           label="Beschreibung"

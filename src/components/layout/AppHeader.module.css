@@ -41,6 +41,27 @@
   /* -1px/+1px hides a hairline seam between the sticky bar and this block. */
   margin-top: -1px;
   padding: 1px 20px 14px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Admin mode: unmistakable on every screen — pink rule under the header and
+   a pink "ADMIN" tag. */
+:global([data-admin="true"]) .header,
+:global([data-admin="true"]) .largeTitleWrap {
+  box-shadow: inset 0 -3px 0 var(--tp-pink);
+}
+:global([data-admin="true"]) .headerLarge {
+  box-shadow: none;
+}
+:global([data-admin="true"]) .largeTitleWrap {
+  background: linear-gradient(180deg, var(--tp-navy) 0%, #3a2150 140%);
+  box-shadow: inset 0 -4px 0 var(--tp-pink), 0 8px 24px -10px rgba(241, 140, 190, 0.55);
+}
+:global([data-admin="true"][data-scrolled="true"]) .headerLarge {
+  box-shadow: inset 0 -3px 0 var(--tp-pink);
 }
 
 .largeTitle {

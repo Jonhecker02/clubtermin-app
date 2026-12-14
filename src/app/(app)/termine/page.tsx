@@ -6,7 +6,6 @@ import { CalendarPlus, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { PageBody } from "@/components/layout/PageBody";
 import { Tabs } from "@/components/ui/Tabs";
-import { Switch } from "@/components/ui/Switch";
 import { EventRow } from "@/components/ui/EventRow";
 import { SkeletonEventList } from "@/components/ui/Skeleton";
 import { LiveBanner } from "@/components/admin/LiveBanner";
@@ -187,7 +186,6 @@ export default function TerminePage() {
         title="Termine"
         right={
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            {isAdmin && <Switch checked={false} onChange={() => router.push("/admin/termine")} label="Admin" onDark />}
             <Tabs
               items={VIEW_ITEMS}
               value={viewMode}

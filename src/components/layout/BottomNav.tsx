@@ -4,17 +4,20 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useRouter } from "@/lib/useGuardedRouter";
 import { Calendar, Megaphone, User } from "lucide-react";
+import { useAdminActive } from "@/lib/useAdminActive";
 import { haptic } from "@/lib/haptics";
 import styles from "./BottomNav.module.css";
 
 export function BottomNav() {
   const router = useRouter();
   const pathname = usePathname();
+  const adminOn = useAdminActive();
+  const termineHref = adminOn ? "/admin/termine" : "/termine";
 
   // Warm the three tab screens so switching feels instant.
   useEffect(() => {
-    ["/termine", "/ankuendigungen", "/profil"].forEach((path) => router.prefetch(path));
-  }, [router]);
+    [termineHref, "/ankuendigungen", "/profil"].forEach((path) => router.prefetch(path));
+  }, [router, termineHref]);
 
   function go(path: string, active: boolean) {
     if (!active) haptic("light");
@@ -29,14 +32,14 @@ export function BottomNav() {
 
   return (
     <div
-      className={styles.nav}
+      className={[styles.nav, adminOn ? styles.navAdmin : ""].join(" ")}
       style={{ "--i": Math.max(activeIndex, 0), "--pill": activeIndex < 0 ? 0 : 1 } as React.CSSProperties}
     >
       <span className={styles.pill} aria-hidden />
       <button
         type="button"
         className={[styles.item, termineActive ? styles.itemActive : ""].join(" ")}
-        onClick={() => go("/termine", termineActive)}
+        onClick={() => go(termineHref, termineActive)}
       >
         <Calendar size={22} strokeWidth={2} />
         <span className={styles.label}>Termine</span>
