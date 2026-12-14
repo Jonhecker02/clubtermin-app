@@ -18,18 +18,20 @@ const BARS = [
   { y: 339, dim: true },
 ];
 
-const HOLD_MS = 450;
-const DIVE_MS = 1500;
+const HOLD_MS = 500;
+const WIPE_MS = 750;
 const MAX_WAIT_MS = 3000;
-const ZOOM = 150;
 
-const ease = (t: number) => 0.5 - 0.5 * Math.cos(Math.PI * t);
+const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
+// Quick start, long soft landing — feels like a flick.
+const ease = (t: number) => (t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2);
+
 
 export function LaunchIntro() {
   const root = useRef<HTMLDivElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
-  const gap = useRef<HTMLDivElement>(null);
+  const rows = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -37,8 +39,7 @@ export function LaunchIntro() {
     const el = root.current;
     const bd = backdrop.current;
     const st = stage.current;
-    const g = gap.current;
-    if (!el || !bd || !st || !g) return;
+    if (!el || !bd || !st) return;
 
     const seek = new URLSearchParams(location.search).get("intro") === "seek";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -50,29 +51,28 @@ export function LaunchIntro() {
       if (done) return;
       done = true;
       html.removeAttribute("data-intro");
+      html.style.background = "";
     }
 
-    // p: 0 = logo at rest, 1 = fully through the gap.
+    // p: 0 = logo page at rest, 1 = swiped away to the left. The logo rows
+    // trail behind the page a little, so the swipe feels springy.
     function frame(p: number) {
+      const w = window.innerWidth;
       const e = ease(p);
-      const s = Math.exp(Math.log(ZOOM) * e);
-      st!.style.transform = `scale(${s})`;
-      const rect = g!.getBoundingClientRect();
-      const gx = rect.left + rect.width / 2;
-      const gy = rect.top + rect.height / 2;
-      const L = st!.offsetWidth;
-      // The corridor between the pieces is ~17.5 icon units wide on each side.
-      const r = p <= 0 ? 0 : s * (17.5 / 512) * L * 1.7;
-      bd!.style.setProperty("--x", `${gx}px`);
-      bd!.style.setProperty("--y", `${gy}px`);
-      bd!.style.setProperty("--r", `${r}px`);
-      st!.style.opacity = p > 0.94 ? String(Math.max(0, (1 - p) / 0.06)) : "1";
+      el!.style.transform = `translate3d(${-e * (w + 40)}px,0,0)`;
+      el!.style.setProperty("--shadow", String(Math.min(1, p * 6) * (1 - clamp01((p - 0.85) / 0.15))));
+      rows.current.forEach((r, i) => {
+        if (!r) return;
+        const lag = ease(clamp01((p - i * 0.05) / 0.9));
+        r.style.transform = `translate3d(${-(lag - e) * w * 0.45}px,0,0)`;
+      });
     }
 
     function play() {
+      html.style.background = "";
       const t0 = performance.now();
       const tick = (now: number) => {
-        const p = Math.min(1, (now - t0) / DIVE_MS);
+        const p = Math.min(1, (now - t0) / WIPE_MS);
         frame(p);
         if (p < 1) raf = requestAnimationFrame(tick);
         else finish();
@@ -122,28 +122,31 @@ export function LaunchIntro() {
     <div ref={root} className={styles.intro} aria-hidden="true">
       <div ref={backdrop} className={styles.backdrop} />
       <div ref={stage} className={styles.stage}>
-        {BOXES.map((b) => (
-          <span
-            key={`b${b.y}`}
-            className={[styles.piece, b.filled ? "" : styles.box, b.dim ? styles.dim : ""].join(" ")}
-            style={{
-              left: pct(90),
-              top: pct(b.y),
-              width: pct(85),
-              height: pct(85),
-              borderRadius: pct(b.filled ? 15 : 15),
-              borderWidth: b.filled ? 0 : `${(7 / 512) * 7.61}lvh`,
+        {BOXES.map((b, i) => (
+          <div
+            key={b.y}
+            ref={(n) => {
+              rows.current[i] = n as unknown as HTMLSpanElement | null;
             }}
-          />
+            className={styles.row}
+          >
+            <span
+              className={[styles.piece, b.filled ? "" : styles.box, b.dim ? styles.dim : ""].join(" ")}
+              style={{
+                left: pct(90),
+                top: pct(b.y),
+                width: pct(85),
+                height: pct(85),
+                borderRadius: pct(15),
+                borderWidth: b.filled ? 0 : `${(7 / 512) * 7.61}lvh`,
+              }}
+            />
+            <span
+              className={[styles.piece, BARS[i].dim ? styles.dim : ""].join(" ")}
+              style={{ left: pct(210), top: pct(BARS[i].y), width: pct(200), height: pct(36), borderRadius: pct(9) }}
+            />
+          </div>
         ))}
-        {BARS.map((b) => (
-          <span
-            key={`r${b.y}`}
-            className={[styles.piece, b.dim ? styles.dim : ""].join(" ")}
-            style={{ left: pct(210), top: pct(b.y), width: pct(200), height: pct(36), borderRadius: pct(9) }}
-          />
-        ))}
-        <div ref={gap} className={styles.gap} />
       </div>
     </div>
   );

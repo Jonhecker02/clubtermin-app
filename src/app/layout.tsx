@@ -7,7 +7,7 @@ import { LaunchIntro } from "@/components/LaunchIntro";
 
 // Flags a native-app launch (or ?intro=…) so the launch intro overlay shows —
 // once per app start, decided before first paint.
-const INTRO_INIT_SCRIPT = `try{var c=window.Capacitor;var n=!!(c&&c.isNativePlatform&&c.isNativePlatform());var q=/[?&]intro=/.test(location.search);if((n&&!sessionStorage.getItem("ct-intro"))||q){document.documentElement.setAttribute("data-intro","1");sessionStorage.setItem("ct-intro","1")}}catch(e){}`;
+const INTRO_INIT_SCRIPT = `try{var c=window.Capacitor;var n=!!(c&&c.isNativePlatform&&c.isNativePlatform());var q=/[?&]intro=/.test(location.search);if((n&&!sessionStorage.getItem("ct-intro"))||q){document.documentElement.setAttribute("data-intro","1");document.documentElement.style.background="#14223F";sessionStorage.setItem("ct-intro","1")}}catch(e){}`;
 
 // Fonts live in the repository (src/app/fonts, all SIL Open Font License) and
 // are served from our own domain: no request to Google at runtime and none at

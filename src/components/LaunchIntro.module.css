@@ -6,7 +6,6 @@
   position: fixed;
   inset: 0;
   z-index: 100000;
-  overflow: hidden;
   pointer-events: none;
 }
 
@@ -14,16 +13,33 @@
   display: block;
 }
 
-/* The navy backdrop; a growing hole (mask) reveals the app behind it. */
+/* The navy "logo page": it swipes away to the left and frees the app. */
 .backdrop {
   position: absolute;
   inset: 0;
   background: #14223f;
-  --x: 50%;
-  --y: 50%;
-  --r: 0px;
-  -webkit-mask-image: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));
-  mask-image: radial-gradient(circle at var(--x) var(--y), transparent var(--r), #000 calc(var(--r) + 1px));
+}
+
+.intro {
+  --shadow: 0;
+  will-change: transform;
+}
+
+/* Soft edge on the trailing side while the page is moving. */
+.intro::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 40px;
+  background: linear-gradient(90deg, rgba(12, 23, 48, calc(0.35 * var(--shadow))), transparent);
+}
+
+.row {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
 }
 
 /* Same size as the native launch image's logo: its 512-unit icon is 7.61 % of the screen height. */
@@ -34,8 +50,6 @@
   width: 7.61lvh;
   height: 7.61lvh;
   margin: -3.805lvh 0 0 -3.805lvh;
-  transform-origin: 37.6% 49.9%;
-  will-change: transform;
 }
 
 .piece {
@@ -51,13 +65,4 @@
 
 .dim {
   opacity: 0.55;
-}
-
-/* Marks the point we dive through (middle of the gap beside the ticked row). */
-.gap {
-  position: absolute;
-  left: 37.6%;
-  top: 49.9%;
-  width: 1px;
-  height: 1px;
 }
