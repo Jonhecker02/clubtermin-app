@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { Input, Select, Textarea } from "@/components/ui/Input";
+import { DescriptionTemplates } from "./DescriptionTemplates";
+import { PriceField } from "@/components/ui/PriceField";
 import { TimeField } from "@/components/ui/TimeField";
 import { Tabs } from "@/components/ui/Tabs";
 import { FormSection } from "./FormSection";
@@ -301,14 +303,7 @@ export function TerminForm({ initial, submitLabel, onSubmit }: TerminFormProps) 
           <TimeField label="Startzeit" value={startTime} onChange={setStartTime} />
           <TimeField label="Endzeit" value={endTime} onChange={setEndTime} />
         </div>
-        <Input
-          label="Preis (€)"
-          type="number"
-          inputMode="decimal"
-          placeholder="z. B. 5 — leer lassen, wenn kostenlos"
-          value={price}
-          onChange={(e) => setPrice(e.target.value)}
-        />
+        <PriceField label="Preis" value={price} onChange={setPrice} />
       </FormSection>
 
       {isTurnier && (
@@ -489,6 +484,10 @@ export function TerminForm({ initial, submitLabel, onSubmit }: TerminFormProps) 
           placeholder="z. B. The Padellers Essen"
           value={location}
           onChange={(e) => setLocation(e.target.value)}
+        />
+        <DescriptionTemplates
+          description={description}
+          onInsert={(text) => setDescription((d) => (d.trim() ? `${d.trimEnd()}\n${text}` : text))}
         />
         <Textarea
           label="Beschreibung"

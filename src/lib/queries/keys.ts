@@ -18,4 +18,5 @@ export const queryKeys = {
   myAllocation: (terminId: string) => ["myAllocation", terminId] as const,
   announcements: ["announcements"] as const,
   spieltag: ["spieltag"] as const,
+  descriptionTemplates: ["descriptionTemplates"] as const,
 };

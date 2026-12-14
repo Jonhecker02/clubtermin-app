@@ -97,6 +97,14 @@ export type PlayerNote = {
 };
 
 // One Begegnung of a Spieltag (one opponent team) ...
+export type DescriptionTemplate = {
+  id: string;
+  title: string;
+  body: string;
+  created_by: string | null;
+  created_at: string;
+};
+
 export type SpieltagMatch = {
   id: string;
   termin_id: string;
@@ -389,6 +397,12 @@ export interface Database {
         Row: PlayerNote;
         Insert: never;
         Update: never;
+        Relationships: [];
+      };
+      description_templates: {
+        Row: DescriptionTemplate;
+        Insert: Pick<DescriptionTemplate, "title" | "body"> & Partial<Pick<DescriptionTemplate, "created_by">>;
+        Update: Partial<Pick<DescriptionTemplate, "title" | "body">>;
         Relationships: [];
       };
       spieltag_matches: {
