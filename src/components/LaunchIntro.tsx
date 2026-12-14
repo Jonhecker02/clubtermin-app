@@ -138,7 +138,7 @@ export function LaunchIntro() {
                 width: pct(85),
                 height: pct(85),
                 borderRadius: pct(15),
-                borderWidth: b.filled ? 0 : `${(7 / 512) * 7.61}lvh`,
+                borderWidth: b.filled ? 0 : `${(7 / 512) * 13}lvh`,
               }}
             />
             <span
