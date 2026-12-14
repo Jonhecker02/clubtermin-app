@@ -13,7 +13,20 @@ const config: CapacitorConfig = {
     url: "https://www.clubtermine.online",
     cleartext: false,
   },
+  plugins: {
+    // The native launch screen stays until the web page has drawn its own
+    // intro overlay (LaunchIntro hides it) — no black gap in between.
+    // launchShowDuration is only a safety net if the page never loads.
+    SplashScreen: {
+      launchAutoHide: true,
+      launchShowDuration: 6000,
+      launchFadeOutDuration: 0,
+      backgroundColor: "#14223F",
+      showSpinner: false,
+    },
+  },
   ios: {
+    backgroundColor: "#14223F",
     // "never": WKWebView draws full-bleed (no native safe-area inset), so
     // page backgrounds reach the true screen edge. Content-level clearance
     // (status bar/notch/home indicator) is handled by CSS env(safe-area-inset-*)

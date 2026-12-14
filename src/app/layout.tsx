@@ -3,6 +3,11 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Providers } from "./providers";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { LaunchIntro } from "@/components/LaunchIntro";
+
+// Flags a native-app launch (or ?intro=…) so the launch intro overlay shows —
+// once per app start, decided before first paint.
+const INTRO_INIT_SCRIPT = `try{var c=window.Capacitor;var n=!!(c&&c.isNativePlatform&&c.isNativePlatform());var q=/[?&]intro=/.test(location.search);if((n&&!sessionStorage.getItem("ct-intro"))||q){document.documentElement.setAttribute("data-intro","1");sessionStorage.setItem("ct-intro","1")}}catch(e){}`;
 
 // Fonts live in the repository (src/app/fonts, all SIL Open Font License) and
 // are served from our own domain: no request to Google at runtime and none at
@@ -84,8 +89,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="de" className={`${bevan.variable} ${saira.variable} ${hanken.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO_INIT_SCRIPT }} />
       </head>
       <body>
+        <LaunchIntro />
         <Providers>{children}</Providers>
       </body>
     </html>
