@@ -6,12 +6,14 @@ interface AppHeaderProps {
   title: string;
   right?: ReactNode;
   back?: ReactNode;
+  // Screens with their own admin-related switch (e.g. player view ↔ admin view of one termin).
+  hideAdminSwitch?: boolean;
 }
 
 // Top-level screens get an iOS-style large title that scrolls away while the
 // bar turns translucent and shows the compact title; screens with a back
 // button keep the compact bar throughout.
-export function AppHeader({ title, right, back }: AppHeaderProps) {
+export function AppHeader({ title, right, back, hideAdminSwitch }: AppHeaderProps) {
   if (back) {
     return (
       <div className={styles.header}>
@@ -32,7 +34,7 @@ export function AppHeader({ title, right, back }: AppHeaderProps) {
       </div>
       <div className={styles.largeTitleWrap}>
         <h1 className={styles.largeTitle}>{title}</h1>
-        <AdminModeSwitch />
+        {!hideAdminSwitch && <AdminModeSwitch />}
       </div>
     </>
   );

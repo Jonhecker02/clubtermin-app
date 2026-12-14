@@ -265,6 +265,7 @@ export default function AdminParticipantsPage() {
     <>
       <AppHeader
         title="Teilnehmer"
+        hideAdminSwitch
         right={<Switch checked onChange={() => router.push(`/termine/${terminId}`)} label="Admin" onDark />}
       />
       <PageBody>
