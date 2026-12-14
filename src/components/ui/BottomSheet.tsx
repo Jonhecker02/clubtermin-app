@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useVisualViewport } from "@/lib/useVisualViewport";
 import styles from "./BottomSheet.module.css";
@@ -42,7 +43,9 @@ export function BottomSheet({ open, onClose, title, subtitle, children }: Bottom
   }, [open]);
 
   if (!open) return null;
-  return (
+  // Portaled to <body>: inside the page (transformed transition wrapper, below
+  // the floating tab bar) a fixed overlay would be clipped and overlapped.
+  return createPortal(
     <div
       className={styles.overlay}
       role="presentation"
@@ -62,6 +65,7 @@ export function BottomSheet({ open, onClose, title, subtitle, children }: Bottom
         </div>
         <div className={styles.body}>{children}</div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
