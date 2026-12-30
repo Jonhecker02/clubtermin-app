@@ -142,3 +142,22 @@
   color: var(--color-ink-muted);
   text-decoration: none;
 }
+
+/* Content of the active profile tab fades/slides in, so switching feels fluid. */
+.tabPanel {
+  display: flex;
+  flex-direction: column;
+  gap: inherit;
+  animation: tabIn 320ms var(--ease-out) both;
+}
+
+@keyframes tabIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
