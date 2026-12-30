@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { Copy, ImageDown, Minus, Plus, Shuffle, Trash2, WandSparkles } from "lucide-react";
 import { Input, Select } from "@/components/ui/Input";
+import { TimeField } from "@/components/ui/TimeField";
 import { useUnsavedChanges } from "@/lib/useUnsavedChanges";
 import { Tabs } from "@/components/ui/Tabs";
 import { Switch } from "@/components/ui/Switch";
@@ -479,11 +480,10 @@ export function CourtGroupsEditor({
       </div>
 
       {hasChangeover && (
-        <Input
+        <TimeField
           label="Wechsel zwischen Training und Spiel"
-          type="time"
           value={switchTime}
-          onChange={(e) => saveSwitchTime(e.target.value)}
+          onChange={saveSwitchTime}
           helper="Standardmäßig 1 Std. nach Beginn — bei Bedarf anpassen."
         />
       )}

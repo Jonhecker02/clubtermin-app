@@ -16,11 +16,12 @@ interface TimeFieldProps {
   // "HH:MM" or "" when not set yet.
   value: string;
   onChange: (value: string) => void;
+  helper?: string;
 }
 
 // Time picker in 15-minute steps with iOS-style spinning wheels
 // (hour + quarter) in a bottom sheet.
-export function TimeField({ label, value, onChange }: TimeFieldProps) {
+export function TimeField({ label, value, onChange, helper }: TimeFieldProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const [h, setH] = useState("18");
@@ -45,6 +46,7 @@ export function TimeField({ label, value, onChange }: TimeFieldProps) {
         {value ? <span>{value}</span> : <span className={styles.placeholder}>–</span>}
         <Clock size={16} strokeWidth={2.2} color="var(--tp-pink-deep)" />
       </button>
+      {helper && <span className={inputStyles.helper}>{helper}</span>}
       <BottomSheet open={open} onClose={() => setOpen(false)} title={label}>
         <Wheels
           separator=":"

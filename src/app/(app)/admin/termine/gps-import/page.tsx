@@ -9,6 +9,7 @@ import { PageBody } from "@/components/layout/PageBody";
 import { Button } from "@/components/ui/Button";
 import { IconButton } from "@/components/ui/IconButton";
 import { Input, Select, Textarea } from "@/components/ui/Input";
+import { TimeField } from "@/components/ui/TimeField";
 import { useTermine } from "@/lib/queries/useTermine";
 import { queryKeys } from "@/lib/queries/keys";
 import { createClient } from "@/lib/supabase/client";
@@ -281,7 +282,7 @@ export default function GpsImportPage() {
                       <Input label="Titel" value={r.title} onChange={(e) => patch(r.id, { title: e.target.value })} maxLength={80} />
                       <div className={adminStyles.timeRow}>
                         <Input label="Datum" type="date" value={r.date} onChange={(e) => patch(r.id, { date: e.target.value })} />
-                        <Input label="Start" type="time" value={r.time} onChange={(e) => patch(r.id, { time: e.target.value })} />
+                        <TimeField label="Start" value={r.time} onChange={(v) => patch(r.id, { time: v })} />
                       </div>
                       <Button variant="ghost" size="sm" onClick={() => setRows((list) => (list ?? []).filter((x) => x.id !== r.id))}>
                         <Trash2 size={14} strokeWidth={2.2} style={{ marginRight: 4 }} />

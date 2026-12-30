@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Input, Select, Textarea } from "@/components/ui/Input";
 import { DescriptionTemplates } from "./DescriptionTemplates";
+import { DateTimeField } from "@/components/ui/DateTimeField";
 import { PriceField } from "@/components/ui/PriceField";
 import { TimeField } from "@/components/ui/TimeField";
 import { Tabs } from "@/components/ui/Tabs";
@@ -430,13 +431,12 @@ export function TerminForm({ initial, submitLabel, onSubmit }: TerminFormProps) 
           {rotationActive && (
             <div className={styles.fieldGroup}>
               <span className={styles.fieldGroupLabel}>Anmeldeschluss (faire Rotation)</span>
-              <Input
+              <DateTimeField
                 label="Anmeldeschluss"
-                type="datetime-local"
                 value={regClosesAt}
-                onChange={(e) => {
+                onChange={(v) => {
                   setRegClosesTouched(true);
-                  setRegClosesAt(e.target.value);
+                  setRegClosesAt(v);
                 }}
                 helper={`Standard: Samstag vor dem Training, 22:00 Uhr — bei Bedarf änderbar. ${groupLabel(rotationGroup!)} hat faire Rotation: bis dahin sind Anmeldungen ausstehend, danach werden die Plätze fair verteilt.`}
               />
@@ -460,11 +460,10 @@ export function TerminForm({ initial, submitLabel, onSubmit }: TerminFormProps) 
             <Tabs items={REG_OPEN_ITEMS} value={regOpenMode} onChange={(id) => setRegOpenMode(id as typeof regOpenMode)} size="sm" />
             {regOpenMode === "geplant" && (
               <>
-                <Input
+                <DateTimeField
                   label="Anmeldung ab"
-                  type="datetime-local"
                   value={regOpensAt}
-                  onChange={(e) => setRegOpensAt(e.target.value)}
+                  onChange={setRegOpensAt}
                   helper="Mitglieder können sich erst ab diesem Zeitpunkt anmelden und werden benachrichtigt, sobald es soweit ist."
                 />
                 <label className={styles.checkboxLabel}>
