@@ -356,6 +356,15 @@ export function trainerLabel(name: string | null | undefined): string {
   return first ? `Trainer ${first}` : n;
 }
 
+// GPS tournaments show just their title — no group label in front.
+export function terminShortCode(
+  t: { type: string; register_groups: string[] },
+  groups: Pick<Group, "id" | "short_code">[],
+): string | null {
+  if (t.type === "turnier") return null;
+  return groupShortCode(t.register_groups, groups);
+}
+
 export function withShortCode(title: string, shortCode: string | null): string {
   return shortCode ? `${shortCode} · ${title}` : title;
 }

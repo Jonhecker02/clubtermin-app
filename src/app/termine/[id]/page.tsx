@@ -25,7 +25,7 @@ import {
   formatCountdown,
   formatPrice,
   fullDateLabel,
-  groupShortCode,
+  terminShortCode,
   groupsLabel,
   hhmm,
   hoursUntil,
@@ -162,7 +162,7 @@ export default function TerminDetailPage() {
   // Turniere (e.g. GPS): no registration in the app — just the facts, the hint
   // on how to sign up and the link.
   if (termin.type === "turnier") {
-    const tournamentTitle = withShortCode(termin.title, groupShortCode(termin.register_groups, groups));
+    const tournamentTitle = withShortCode(termin.title, terminShortCode(termin, groups));
     return (
       <div className={styles.wrap}>
         <RealtimeProvider />
@@ -332,7 +332,7 @@ export default function TerminDetailPage() {
   }
 
   const fillPct = Math.min(100, Math.round((participants.length / termin.max_tn) * 100));
-  const displayTitle = withShortCode(termin.title, groupShortCode(termin.register_groups, groups));
+  const displayTitle = withShortCode(termin.title, terminShortCode(termin, groups));
 
   return (
     <div className={styles.wrap}>

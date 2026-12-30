@@ -19,7 +19,7 @@ import { usePlayerNotesOverview, type NotesSummary } from "@/lib/queries/usePlay
 import {
   courtGroupSwitchMinutes,
   formatLevel,
-  groupShortCode,
+  terminShortCode,
   hhmm,
   initials,
   isTerminLive,
@@ -103,7 +103,7 @@ export default function LiveTerminPage() {
   const phase = livePhase(termin, now);
   const switchMinutes = courtGroupSwitchMinutes(termin);
   const switchLabel = `${String(Math.floor(switchMinutes / 60)).padStart(2, "0")}:${String(switchMinutes % 60).padStart(2, "0")}`;
-  const title = withShortCode(termin.title, groupShortCode(termin.register_groups, groups));
+  const title = withShortCode(termin.title, terminShortCode(termin, groups));
   const query = search.trim().toLowerCase();
   const nameOf = new Map(confirmed.map((p) => [p.user_id, p.name]));
 

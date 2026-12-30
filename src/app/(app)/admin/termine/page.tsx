@@ -23,7 +23,7 @@ import { createClient } from "@/lib/supabase/client";
 import {
   dateLabel,
   formatPrice,
-  groupShortCode,
+  terminShortCode,
   hhmm,
   isRegistrationOpen,
   isTerminRunning,
@@ -178,7 +178,7 @@ export default function AdminTerminePage() {
                 <EventRow
                   weekday={weekdayLabel(t.date)}
                   dateLabel={dateLabel(t.date)}
-                  title={withShortCode(t.title, groupShortCode(t.register_groups, groups))}
+                  title={withShortCode(t.title, terminShortCode(t, groups))}
                   subtitle={t.type === "training" ? trainerLabel(t.trainer) : t.location}
                   time={hhmm(t.start_time)}
                   meta={t.type === "turnier" ? `Anmeldung per Link${price ? ` · ${price}` : ""}` : `${registrationMeta(counts[t.id]?.confirmed ?? 0, counts[t.id]?.pending ?? 0, t.max_tn)}${price ? ` · ${price}` : ""}`}

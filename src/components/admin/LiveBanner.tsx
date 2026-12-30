@@ -3,7 +3,7 @@
 import { ChevronRight } from "lucide-react";
 import { useRouter } from "@/lib/useGuardedRouter";
 import { useNow } from "@/lib/useNow";
-import { hhmm, isTerminLive, liveStatusText, withShortCode, groupShortCode } from "@/lib/domain";
+import { hhmm, isTerminLive, liveStatusText, withShortCode, terminShortCode } from "@/lib/domain";
 import { useGroups } from "@/lib/queries/useGroups";
 import type { Termin } from "@/types/database";
 import styles from "./LiveBanner.module.css";
@@ -24,7 +24,7 @@ export function LiveBanner({ termine }: { termine: Termin[] }) {
           <span className={styles.dot} aria-hidden="true" />
           <span className={styles.text}>
             <span className={styles.eyebrow}>Live · {liveStatusText(t, now)}</span>
-            <span className={styles.title}>{withShortCode(t.title, groupShortCode(t.register_groups, groups))}</span>
+            <span className={styles.title}>{withShortCode(t.title, terminShortCode(t, groups))}</span>
             <span className={styles.meta}>
               {hhmm(t.start_time)}–{hhmm(t.end_time)} Uhr · Spieler, Level & Notizen
             </span>

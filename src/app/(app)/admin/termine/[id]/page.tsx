@@ -39,7 +39,7 @@ import {
   initials,
   weekdayLabel,
   dateLabel,
-  groupShortCode,
+  terminShortCode,
   orderByWaitlistRank,
   registrationClosesAt,
   splitRegistrations,
@@ -207,7 +207,7 @@ export default function AdminParticipantsPage() {
     if (!termin) return;
     const text = buildTerminShareText({
       title: termin.title,
-      shortCode: groupShortCode(termin.register_groups, groups),
+      shortCode: terminShortCode(termin, groups),
       dateLabel: fullDateLabel(termin.date),
       timeLabel: `${hhmm(termin.start_time)}–${hhmm(termin.end_time)}`,
       location: termin.location,
@@ -246,7 +246,7 @@ export default function AdminParticipantsPage() {
   const placedIds = new Set((savedCourtGroups ?? []).flatMap((g) => g.member_ids));
   const needsPlacement = (savedCourtGroups ?? []).length > 0 && participants.some((p) => !placedIds.has(p.user_id));
   const badge = badgeInfo(termin.type);
-  const displayTitle = withShortCode(termin.title, groupShortCode(termin.register_groups, groups));
+  const displayTitle = withShortCode(termin.title, terminShortCode(termin, groups));
   const format = sessionFormatOf(termin);
   const courtsLabel = courtsInUse((savedCourtGroups ?? []).map((g) => g.label), termin.courts);
 
@@ -569,7 +569,7 @@ export default function AdminParticipantsPage() {
         <TerminExportCard
           ref={exportRef}
           termin={termin}
-          shortCode={groupShortCode(termin.register_groups, groups)}
+          shortCode={terminShortCode(termin, groups)}
           priceLabel={formatPrice(termin.price)}
           courtsLabel={courtsLabel}
           freeHint={freeHint}
