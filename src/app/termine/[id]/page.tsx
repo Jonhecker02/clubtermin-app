@@ -38,6 +38,7 @@ import {
   dateLabel,
   registrationOpensLabel,
   splitRegistrations,
+  trainerLabel,
   withShortCode,
   playerPlanSentence,
   sessionFormatOf,
@@ -378,7 +379,7 @@ export default function TerminDetailPage() {
           </div>
           <div className={styles.infoRow}>
             <Users size={19} color="var(--tp-pink-deep)" strokeWidth={2} />
-            <span>{termin.trainer}</span>
+            <span>{trainerLabel(termin.trainer)}</span>
           </div>
           {termin.price != null && (
             <div className={styles.infoRow}>

@@ -28,6 +28,7 @@ import {
   registrationMeta,
   registrationOpensLabel,
   weekdayLabel,
+  trainerLabel,
   withShortCode,
 } from "@/lib/domain";
 import type { Group, Termin, TerminType } from "@/types/database";
@@ -78,7 +79,7 @@ function toRow(
     weekday: weekdayLabel(t.date),
     dateLabel: dateLabel(t.date),
     title: withShortCode(t.title, groupShortCode(t.register_groups, groups)),
-    subtitle: t.type === "training" ? t.trainer : t.location,
+    subtitle: t.type === "training" ? trainerLabel(t.trainer) : t.location,
     time: hhmm(t.start_time),
     meta,
     type: t.type,

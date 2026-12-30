@@ -43,6 +43,7 @@ import {
   orderByWaitlistRank,
   registrationClosesAt,
   splitRegistrations,
+  trainerLabel,
   withShortCode,
   displayEmail,
   freeSpotsHint,
@@ -297,7 +298,7 @@ export default function AdminParticipantsPage() {
             </span>
           </div>
           <div className={styles.summaryDetails}>
-            {termin.trainer} · {termin.location}
+            {trainerLabel(termin.trainer)} · {termin.location}
             {termin.courts ? `, ${termin.courts}` : ""}
           </div>
           {termin.reminder_enabled && <Badge tone="soft">Erinnerung 2 Std. vorher aktiv</Badge>}

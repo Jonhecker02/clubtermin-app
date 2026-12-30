@@ -348,6 +348,13 @@ export function groupShortCode(ids: string[], groups: Pick<Group, "id" | "short_
   return codes.join("/");
 }
 
+// "Tobias" -> "Trainer Tobias", so a name in a subtitle is clearly the trainer.
+export function trainerLabel(name: string | null | undefined): string {
+  const n = (name ?? "").trim();
+  if (!n || n === "—" || /^(trainer|coach)\b/i.test(n)) return n;
+  return `Trainer ${n}`;
+}
+
 export function withShortCode(title: string, shortCode: string | null): string {
   return shortCode ? `${shortCode} · ${title}` : title;
 }
