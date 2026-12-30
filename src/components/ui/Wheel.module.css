@@ -5,6 +5,9 @@
   gap: 8px;
   height: 220px;
   margin: 4px 0 16px;
+  /* Only vertical dragging — the wheels must never be pulled sideways. */
+  touch-action: pan-y;
+  overflow-x: hidden;
 }
 
 /* Lens: the row in the middle is the selected one. */
@@ -34,7 +37,10 @@
   z-index: 1;
   width: 96px;
   height: 220px;
+  overflow-x: hidden;
   overflow-y: auto;
+  touch-action: pan-y;
+  /* Magnetic: settles on a number, but a flick still spins on past several. */
   scroll-snap-type: y mandatory;
   scrollbar-width: none;
   overscroll-behavior: contain;
@@ -49,6 +55,7 @@
 }
 
 .opt {
+  scroll-snap-stop: normal;
   height: 44px;
   display: flex;
   align-items: center;
