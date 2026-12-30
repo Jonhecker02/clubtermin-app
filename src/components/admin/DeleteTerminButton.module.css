@@ -1,0 +1,69 @@
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 52px;
+  margin-top: 28px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--tp-danger);
+  color: var(--tp-danger);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  transition: transform 320ms var(--ease-spring);
+}
+
+.trigger:active {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+
+.text {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.name {
+  font-weight: var(--fw-bold);
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.danger {
+  flex: 1;
+  height: 52px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--tp-danger);
+  color: #fff;
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--fw-bold);
+  cursor: pointer;
+  transition: transform 320ms var(--ease-spring), opacity 160ms;
+}
+
+.danger:active {
+  transform: scale(0.96);
+  transition-duration: 90ms;
+}
+
+.danger:disabled {
+  opacity: 0.6;
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  color: var(--tp-danger);
+}

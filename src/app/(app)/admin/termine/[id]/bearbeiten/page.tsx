@@ -7,6 +7,7 @@ import { ArrowLeft } from "lucide-react";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { PageBody } from "@/components/layout/PageBody";
 import { IconButton } from "@/components/ui/IconButton";
+import { DeleteTerminButton } from "@/components/admin/DeleteTerminButton";
 import { TerminForm, type TerminFormValues } from "@/components/admin/TerminForm";
 import { useTermine } from "@/lib/queries/useTermine";
 import { createClient } from "@/lib/supabase/client";
@@ -50,7 +51,10 @@ export default function TerminBearbeitenPage() {
         </div>
 
         {termin ? (
-          <TerminForm initial={termin} submitLabel="Änderungen speichern" onSubmit={handleSubmit} />
+          <>
+            <TerminForm initial={termin} submitLabel="Änderungen speichern" onSubmit={handleSubmit} />
+            <DeleteTerminButton terminId={termin.id} title={termin.title} />
+          </>
         ) : (
           <div className={styles.empty}>Termin wird geladen…</div>
         )}

@@ -14,6 +14,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Tabs } from "@/components/ui/Tabs";
+import { DeleteTerminButton } from "@/components/admin/DeleteTerminButton";
 import { Switch } from "@/components/ui/Switch";
 import { TerminExportCard } from "@/components/admin/TerminExportCard";
 import { useTermine } from "@/lib/queries/useTermine";
@@ -563,6 +564,8 @@ export default function AdminParticipantsPage() {
             lateIds={participants.filter((p) => isNachruecker(p.created_at, termin)).map((p) => p.user_id)}
           />
         )}
+
+        <DeleteTerminButton terminId={termin.id} title={displayTitle} />
       </PageBody>
 
       <div style={{ position: "fixed", top: 0, left: -9999, pointerEvents: "none" }}>
