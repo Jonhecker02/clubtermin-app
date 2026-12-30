@@ -338,11 +338,14 @@ export function groupsLabel(ids: string[], groups: Pick<Group, "id" | "name" | "
     .join(", ");
 }
 
-// Only shows a Kürzel when a termin/notification maps to exactly one specific
-// group — "all" or multiple groups have no single short code to display.
+// The label in front of a termin title: the group's Kürzel, "Alle" when the
+// termin is open to everyone, or the Kürzel of several groups joined by "/".
 export function groupShortCode(ids: string[], groups: Pick<Group, "id" | "short_code">[]): string | null {
-  if (ids.length !== 1 || ids[0] === "all") return null;
-  return groups.find((g) => g.id === ids[0])?.short_code ?? null;
+  if (ids.length === 0) return null;
+  if (ids.includes("all")) return "Alle";
+  const codes = ids.map((id) => groups.find((g) => g.id === id)?.short_code?.trim() || null);
+  if (codes.some((c) => !c)) return null;
+  return codes.join("/");
 }
 
 export function withShortCode(title: string, shortCode: string | null): string {
